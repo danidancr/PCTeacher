@@ -1,0 +1,68 @@
+{% extends "conteudo-base.html" %}
+
+{% block title %}Módulo 1: Introdução ao PC{% endblock %}
+
+{% block content_title %}Módulo 1: Introdução ao Pensamento Computacional{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h2 class="text-2xl font-semibold text-primary-indigo mb-4 flex items-center">
+            <i class="fas fa-video mr-3"></i> Vídeo Aula: O que é Pensamento Computacional?
+        </h2>
+        {% include "_video.html" %}
+        <p class="text-gray-500 mt-4">Assista e descubra como o PC pode transformar sua prática pedagógica.</p>
+    </div>
+
+    <div class="content-section">
+        <h2 class="text-2xl font-semibold text-primary-indigo mb-4 flex items-center">
+            <i class="fas fa-clipboard-check mr-3"></i> Exercícios de Fixação
+        </h2>
+        {% include "_quiz.html" %}
+    </div>
+
+{# ========================================================= #}
+    {# SEÇÃO DE PROJETO (USO DO ESCOPO) - AJUSTADA PARA A LÓGICA FLASK/AJAX #}
+    {# ========================================================= #}
+    <div class="content-section bg-indigo-50 border-indigo-300">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-semibold text-primary-indigo">📝 Meu Projeto: Definição de Escopo</h2>
+            <span id="project-save-feedback" class="text-sm font-semibold opacity-0 transition-opacity"></span>
+        </div>
+        
+        <p class="text-gray-700 mb-4">A sua resposta será armazenada para compor o seu projeto final. Neste módulo, vamos definir o "O quê" e o "para quem".</p>
+        
+        {# Formulário de salvamento automático que chama a função saveProjectData() da base #}
+        <form id="project-form-introducao" method="POST" onchange="saveProjectData(this)">
+            
+            <div class="mb-4">
+                <label for="nome_projeto" class="block text-sm font-medium text-gray-700">Nome do Projeto:</label>
+                <input type="text" id="nome_projeto" name="nome_projeto" 
+                       value="{{ projeto_data.nome_projeto | default('') }}" 
+                       placeholder="Ex: Horta Automatizada na Escola"
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-indigo focus:ring-primary-indigo p-2" required>
+            </div>
+            
+            <div class="mb-4">
+                <label for="objetivo" class="block text-sm font-medium text-gray-700">Qual o principal problema/objetivo que você quer resolver?</label>
+                <textarea id="objetivo" name="objetivo" rows="3"
+                          placeholder="Ex: Aumentar o interesse dos alunos em ciências, resolvendo o problema de desperdício de água."
+                          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-indigo focus:ring-primary-indigo p-2" required>{{ projeto_data.objetivo | default('') }}</textarea>
+            </div>
+            
+            <div class="mb-4">
+                <label for="publico_alvo" class="block text-sm font-medium text-gray-700">Qual é o seu público-alvo (alunos, série, disciplina)?</label>
+                <input type="text" id="publico_alvo" name="publico_alvo" 
+                       value="{{ projeto_data.publico_alvo | default('') }}" 
+                       placeholder="Ex: Alunos do 7º ano da disciplina de Ciências."
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-indigo focus:ring-primary-indigo p-2" required>
+                <p class="mt-1 text-xs text-gray-500">Seu progresso será salvo automaticamente.</p>
+            </div>
+
+        </form>
+    </div>
+{% endblock %}
+
+{% block finish_button %}{% include "_finalizar.html" %}{% endblock %}
+
+{# REMOVIDO: O bloco 'scripts' com a lógica de salvamento e carregamento do Firebase Client foi removido.
+   A lógica de salvamento agora está em 'base_dashboard.html' e é chamada por onchange="saveProjectData(this)". #}

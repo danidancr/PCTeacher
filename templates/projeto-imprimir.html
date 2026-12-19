@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto - {{ projeto.nome_projeto or 'PC Teacher' }}</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:780px;margin:32px auto;padding:0 20px;color:#111;line-height:1.55}
+h1{font-size:1.8rem;margin-bottom:0}.meta{color:#555;font-size:.9rem;margin-bottom:28px}
+h2{font-size:1.15rem;border-bottom:1px solid #999;padding-bottom:3px;margin-top:26px}
+p.t{white-space:pre-wrap;margin:8px 0}.vazio{color:#888;font-style:italic}
+.barra{background:#eef;padding:10px 14px;border-radius:8px;margin-bottom:20px;font-family:system-ui,sans-serif}
+button{padding:8px 16px;border:0;border-radius:6px;background:#1f2937;color:#fff;cursor:pointer}
+a{color:#2d6073}@media print{.barra{display:none}body{margin:0}}
+</style></head><body>
+<div class="barra"><button onclick="window.print()">Imprimir / Salvar como PDF</button> <a href="{{ url_for('modulos') }}">Voltar</a></div>
+<h1>{{ projeto.nome_projeto or 'Projeto sem nome' }}</h1>
+<div class="meta">{{ user.nome }} · Curso Pensamento Computacional · PC Teacher · {{ hoje }}</div>
+{% for titulo, campo in [('Objetivo / problema central','objetivo'),('Público-alvo','publico_alvo'),('1. Decomposição','decomposicao'),('2. Reconhecimento de padrões','rec_padrao'),('3. Abstração','abstracao'),('4. Algoritmo','algoritmo')] %}
+<h2>{{ titulo }}</h2>
+{% if projeto.get(campo) %}<p class="t">{{ projeto[campo] }}</p>{% else %}<p class="vazio">Não preenchido.</p>{% endif %}
+{% endfor %}
+</body></html>

@@ -1,0 +1,17 @@
+<div class="space-y-6" id="quiz" data-modulo="{{ modulo.slug }}" data-uid="{{ user.id }}">
+{% for q in questoes %}
+    <div id="q-{{ q.id }}" data-questao="{{ q.id }}" class="border p-4 rounded-lg bg-white shadow">
+        <p class="font-semibold text-sm mb-2 text-gray-500">{{ q.categoria }}</p>
+        <p class="font-semibold text-lg mb-4 text-gray-800">{{ loop.index }}. {{ q.enunciado }}</p>
+        <div class="space-y-2 quiz-options">
+            {% for o in q.opcoes %}
+            <button type="button" class="quiz-option w-full text-left bg-gray-100 p-3 rounded-lg hover:bg-gray-200" data-letra="{{ o.letra }}">
+                <span class="quiz-letra font-semibold mr-1">{{ o.letra }})</span><span>{{ o.texto }}</span>
+            </button>
+            {% endfor %}
+        </div>
+        <div class="feedback-message mt-4 hidden" role="status" aria-live="polite"></div>
+    </div>
+{% endfor %}
+</div>
+<script type="application/json" id="quiz-estado">{{ estados|tojson }}</script>

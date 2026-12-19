@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificado - {{ user.nome }}</title>
+<style>
+@page{size:A4 landscape;margin:0}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#e5e7eb}
+.barra{padding:10px;text-align:center;font-family:system-ui,sans-serif}.barra button{padding:8px 16px;border:0;border-radius:6px;background:#1f2937;color:#fff;cursor:pointer}
+.folha{width:297mm;height:210mm;margin:12px auto;background:#fff;box-sizing:border-box;padding:16mm;position:relative}
+.moldura{border:3px double #2d6073;height:100%;box-sizing:border-box;padding:14mm;text-align:center;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:2.6rem;letter-spacing:.2em;margin:0;color:#2d6073}h2{font-size:2.1rem;margin:18px 0;border-bottom:1px solid #999;display:inline-block;align-self:center;padding:0 28px}
+p{font-size:1.15rem;line-height:1.6;margin:6px 0}.peq{font-size:.9rem;color:#555;margin-top:30px}
+@media print{body{background:#fff}.barra{display:none}.folha{margin:0}}
+</style></head><body>
+<div class="barra"><button onclick="window.print()">Imprimir / Salvar como PDF</button></div>
+<div class="folha"><div class="moldura">
+<h1>CERTIFICADO</h1>
+<p>Certificamos que</p>
+<h2>{{ user.nome }}</h2>
+<p>concluiu todos os módulos do curso <strong>Pensamento Computacional</strong>, incluindo exercícios e projeto final{% if carga_horaria %}, com carga horária de <strong>{{ carga_horaria }}</strong>{% endif %}.</p>
+<p class="peq">PC Teacher · emitido em {{ data_emissao }}</p>
+</div></div></body></html>

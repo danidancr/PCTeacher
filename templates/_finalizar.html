@@ -1,0 +1,25 @@
+<div id="painel-conclusao" class="content-section" style="border-left-color:#10b981">
+    <h2 class="text-xl font-semibold text-gray-800 mb-3">Para concluir este módulo</h2>
+    <ul class="space-y-2 text-gray-700 mb-4">
+        {% if status.exercicios_total %}
+        <li id="req-exercicios" class="flex items-center">
+            <i class="fas {{ 'fa-check-circle text-secondary-green' if status.exercicios_corretas == status.exercicios_total else 'fa-circle text-gray-400' }} mr-2"></i>
+            <span>Acertar todos os exercícios: <strong class="req-valor">{{ status.exercicios_corretas }}/{{ status.exercicios_total }}</strong></span>
+        </li>
+        {% endif %}
+        <li id="req-projeto" class="flex items-center">
+            <i class="fas {{ 'fa-check-circle text-secondary-green' if status.projeto_ok else 'fa-circle text-gray-400' }} mr-2"></i>
+            <span>{{ 'Preencher o projeto desta etapa' if modulo.slug != 'projeto-final' else 'Preencher todas as etapas do projeto' }}: <strong class="req-valor">{{ status.projeto_total - status.projeto_faltando|length }}/{{ status.projeto_total }} campos</strong></span>
+        </li>
+    </ul>
+    {% if concluido %}
+        <p class="text-secondary-green font-semibold"><i class="fas fa-check-double mr-2"></i> Módulo concluído.</p>
+        <a href="{{ url_for('modulos') }}" class="text-primary-indigo underline">Voltar aos módulos</a>
+    {% else %}
+    <form method="POST" action="{{ url_for('concluir_modulo', modulo_nome=modulo.slug) }}" class="flex justify-end">
+        <button type="submit" id="btn-concluir" class="btn-finish disabled:opacity-50 disabled:cursor-not-allowed" {{ '' if status.pode_concluir else 'disabled' }}>
+            <i class="fas fa-check-double mr-2"></i> {{ 'Finalizar Projeto Final' if modulo.slug == 'projeto-final' else 'Concluir Módulo ' ~ modulo.order ~ ': ' ~ modulo.title }}
+        </button>
+    </form>
+    {% endif %}
+</div>
