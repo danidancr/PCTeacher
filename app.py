@@ -55,6 +55,7 @@ app.config.update(
 FIREBASE_API_KEY = os.environ.get("FIREBASE_API_KEY", "AIzaSyA1MJh4aS65YtdFyjXZeMbLDRhP4MzbV7I")
 FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "pc-teacher-6c75f")
 # Carga horária exibida no certificado (deixe vazio para não exibir).
+# Playlist "PCTeacher" (Grupo DJM): o vídeo N da lista é a aula do módulo N.
 CARGA_HORARIA = os.environ.get("CARGA_HORARIA", "").strip()
 
 # ---- Firebase Admin SDK ------------------------------------------------
@@ -101,42 +102,42 @@ MODULO_CONFIG = [
         "title": "Introdução ao Pensamento Computacional", "field": "introducao_concluido",
         "slug": "introducao", "template": "conteudo-introducao.html", "order": 1,
         "description": "Entenda o que é o Pensamento Computacional, seus pilares e por que ele é crucial para o futuro.",
-        "lessons": 1, "dependency_field": None, "video": "EQVUM2gfc3c",
+        "lessons": 1, "dependency_field": None, "video": "hlstE5oFOhM",
         "projeto": ["nome_projeto", "objetivo", "publico_alvo"],
     },
     {
         "title": "Decomposição", "field": "decomposicao_concluido",
         "slug": "decomposicao", "template": "conteudo-decomposicao.html", "order": 2,
         "description": "Aprenda a quebrar problemas complexos em partes menores e gerenciáveis.",
-        "lessons": 1, "dependency_field": "introducao_concluido", "video": "TyE9v1jcUSQ",
+        "lessons": 1, "dependency_field": "introducao_concluido", "video": "9JVZSMg_Tg8",
         "projeto": ["decomposicao"],
     },
     {
         "title": "Reconhecimento de Padrões", "field": "reconhecimento_padroes_concluido",
         "slug": "rec-padrao", "template": "conteudo-rec-padrao.html", "order": 3,
         "description": "Identifique similaridades e tendências para simplificar a resolução de problemas.",
-        "lessons": 1, "dependency_field": "decomposicao_concluido", "video": "7gElvfQa07A",
+        "lessons": 1, "dependency_field": "decomposicao_concluido", "video": "rmu0ALQRJSo",
         "projeto": ["rec_padrao"],
     },
     {
         "title": "Abstração", "field": "abstracao_concluido",
         "slug": "abstracao", "template": "conteudo-abstracao.html", "order": 4,
         "description": "Foque apenas nas informações importantes, ignorando detalhes irrelevantes.",
-        "lessons": 1, "dependency_field": "reconhecimento_padroes_concluido", "video": None,
+        "lessons": 1, "dependency_field": "reconhecimento_padroes_concluido", "video": "_9v-xLln1ew",
         "projeto": ["abstracao"],
     },
     {
         "title": "Algoritmos", "field": "algoritmo_concluido",
         "slug": "algoritmo", "template": "conteudo-algoritmo.html", "order": 5,
         "description": "Desenvolva sequências lógicas e organizadas para resolver problemas de forma eficaz.",
-        "lessons": 1, "dependency_field": "abstracao_concluido", "video": None,
+        "lessons": 1, "dependency_field": "abstracao_concluido", "video": "XS0dBjQku_s",
         "projeto": ["algoritmo"],
     },
     {
         "title": "Projeto Final", "field": "projeto_final_concluido",
         "slug": "projeto-final", "template": "conteudo-projeto-final.html", "order": 6,
         "description": "Aplique todos os pilares do PC para solucionar um desafio prático de sala de aula.",
-        "lessons": 1, "dependency_field": "algoritmo_concluido", "video": "ov4b-ZvEdiA",
+        "lessons": 1, "dependency_field": "algoritmo_concluido", "video": "a3ORE2UVZ1M",
         "projeto": ["nome_projeto", "objetivo", "publico_alvo", "decomposicao",
                     "rec_padrao", "abstracao", "algoritmo"],
     },

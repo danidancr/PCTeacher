@@ -29,4 +29,4 @@ Produção (Render): `gunicorn app:app`.
 
 ## Conteúdo
 Perguntas em `exercicios.py`; configuração dos módulos (vídeos, campos do projeto) em `MODULO_CONFIG` no `app.py`.
-Módulos 4 e 5 ainda sem videoaula (`video: None`).
+Vídeos: playlist PCTeacher (`YOUTUBE_PLAYLIST_ID`); o vídeo N da lista é a aula do módulo N.

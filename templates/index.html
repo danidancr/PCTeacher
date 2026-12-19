@@ -28,15 +28,7 @@
     </header>
 
     <main>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            <div class="flash-container">
-              {% for category, message in messages %}
-                <div class="alert alert-{{ category }}">{{ message }}</div>
-              {% endfor %}
-            </div>
-          {% endif %}
-        {% endwith %}
+        {% include "_toasts.html" %}
         
         <section class="hero-banner">
             <div class="container">
@@ -195,7 +187,7 @@
             </div>
         </section>
 
-        <!-- <section class="section-equipe">
+        <section class="section-equipe">
             <div class="container">
                 <h2>Quem faz o PC Teacher acontecer?</h2>
                 <div class="equipe-cards">
@@ -217,12 +209,12 @@
                     
                 </div>
             </div>
-        </section> -->
+        </section>
     </main>
     
     <footer>
         <div class="container">
-            <p>PC Teacher</p>
+            <p>2025 PC Teacher</p>
         </div>
     </footer>
 

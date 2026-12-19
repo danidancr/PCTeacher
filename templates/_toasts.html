@@ -1,0 +1,23 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<style>
+.pc-pop-ov{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;animation:pcf .15s}
+.pc-pop{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);border-top:6px solid #3b82f6;font-family:Poppins,system-ui,sans-serif;color:#1f2937}
+.pc-pop.success{border-top-color:#10b981}.pc-pop.danger,.pc-pop.error{border-top-color:#ef4444}.pc-pop.warning{border-top-color:#f59e0b}
+.pc-pop p{margin:0 0 10px;line-height:1.45}.pc-pop button{display:block;margin:14px 0 0 auto;border:0;border-radius:8px;background:#1f2937;color:#fff;padding:8px 20px;font-weight:600;cursor:pointer;font-family:inherit}
+@keyframes pcf{from{opacity:0}to{opacity:1}}
+</style>
+<div class="pc-pop-ov" id="pc-pop-ov" role="alertdialog" aria-modal="true" aria-label="Aviso">
+  <div class="pc-pop {{ messages[0][0] }}">
+    {% for category, message in messages %}<p>{{ message }}</p>{% endfor %}
+    <button type="button" id="pc-pop-ok" autofocus>OK</button>
+  </div>
+</div>
+<script>
+(function(){var o=document.getElementById('pc-pop-ov');function f(){if(o){o.remove();o=null;}}
+document.getElementById('pc-pop-ok').onclick=f;o.addEventListener('click',function(e){if(e.target===o)f();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')f();});
+{% if messages[0][0] == 'success' %}setTimeout(f,6000);{% endif %}})();
+</script>
+{% endif %}
+{% endwith %}

@@ -217,22 +217,7 @@
         <main class="main-content lg:ml-72 p-4 lg:p-8 flex-grow w-full space-y-6">
             <h1 class="text-3xl font-bold text-gray-800 mb-6">{% block content_title %}{% endblock %}</h1>
             
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    <div class="space-y-2">
-                    {% for category, message in messages %}
-                        <div class="p-3 rounded-lg font-medium 
-                            {% if category == 'success' %}bg-secondary-green/10 text-secondary-green border border-secondary-green{% endif %}
-                            {% if category == 'danger' %}bg-red-100 text-red-600 border border-red-400{% endif %}
-                            {% if category == 'warning' %}bg-yellow-100 text-yellow-600 border border-yellow-400{% endif %}
-                            {% if category == 'info' %}bg-blue-100 text-blue-600 border border-blue-400{% endif %}
-                        " role="alert">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                    </div>
-                {% endif %}
-            {% endwith %}
+            {% include "_toasts.html" %}
 
             {% block content %}{% endblock %}
             

@@ -89,15 +89,7 @@
 <div class="container">
     <h2>🔒 Recuperação de Senha</h2>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div class="flash-messages">
-                {% for category, message in messages %}
-                    <p class="{{ category }}">{{ message }}</p>
-                {% endfor %}
-            </div>
-        {% endif %}
-    {% endwith %}
+    {% include "_toasts.html" %}
 
     <form method="POST" action="{{ url_for('esqueci_senha') }}">
         <p>Informe o e-mail associado à sua conta. Enviaremos um link seguro para você redefinir sua senha.</p>
